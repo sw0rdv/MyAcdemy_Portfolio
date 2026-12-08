@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 # Admin panelinden yüklenen dosyalar (CV, proje görselleri) - kişisel veri, repoya eklenmez
 MyAcdemy_Portfolio/wwwroot/uploads/
+
+# Yayın veritabanı bağlantısı (şifre içerir)
+appsettings.Production.json
