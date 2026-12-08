@@ -31,7 +31,6 @@ builder.Services.AddScoped<CvPdfGenerator>();
 
 var app = builder.Build();
 
-// Yayındaki veritabanını eksik migration'lar (şema + başlangıç içeriği) ile otomatik günceller.
 using (var scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<PortfolioContext>().Database.Migrate();
@@ -44,13 +43,12 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles(); // panelden sonradan yüklenen dosyalar (wwwroot/uploads) için
+app.UseStaticFiles();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapStaticAssets();
 
-// Admin alanındaki tüm sayfalar giriş gerektirir (AccountController [AllowAnonymous]).
 app.MapControllerRoute(
     name: "areas",
     pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}")

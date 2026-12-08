@@ -2,7 +2,6 @@
 @{
     var colors = new[] { "bg-icon-mint", "bg-icon-peach", "bg-icon-red", "bg-icon-blue" };
     string Clean(string url) => url.Replace("https://", "").Replace("http://", "").Replace("www.", "").TrimEnd('/');
-    // WhatsApp satırında link yerine telefon numarası yazılır (numara girilmemiş eski kayıtlarda wa.me linkinden çıkarılır).
     string Display(MyAcdemy_Portfolio.Entities.SocialMedia s)
     {
         if (!s.IsWhatsApp) return Clean(s.Url);

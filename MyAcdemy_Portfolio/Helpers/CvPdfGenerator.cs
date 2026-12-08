@@ -6,10 +6,6 @@ using QuestPDF.Infrastructure;
 
 namespace MyAcdemy_Portfolio.Helpers
 {
-    /// <summary>
-    /// "CV İndir" butonu için PDF'i her istekte veritabanındaki güncel bilgilerden üretir.
-    /// Yönetim panelinde yapılan her ekleme/silme/pasife alma bir sonraki indirmede CV'ye yansır.
-    /// </summary>
     public class CvPdfGenerator
     {
         private const string Blue = "#1D4ED8";
@@ -68,7 +64,6 @@ namespace MyAcdemy_Portfolio.Helpers
                     page.MarginVertical(36);
                     page.DefaultTextStyle(x => x.FontSize(9.5f).FontColor(Navy).LineHeight(1.35f));
 
-                    // ---------- Başlık (yalnızca ilk sayfada) ----------
                     void BuildHeader(IContainer hc) => hc.PaddingBottom(2).Column(header =>
                     {
                         header.Item().Row(row =>
@@ -107,7 +102,6 @@ namespace MyAcdemy_Portfolio.Helpers
                         header.Item().PaddingTop(12).LineHorizontal(2).LineColor(Blue);
                     });
 
-                    // ---------- İçerik ----------
                     page.Content().Column(col =>
                     {
                         col.Spacing(14);

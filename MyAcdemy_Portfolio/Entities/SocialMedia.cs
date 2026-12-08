@@ -16,7 +16,6 @@ namespace MyAcdemy_Portfolio.Entities
         [StringLength(300)]
         public string Url { get; set; } = "";
 
-        // Yalnızca WhatsApp için: sitede bu numara yazılır, Url ise numaradan (wa.me) üretilir.
         [StringLength(30, ErrorMessage = "Telefon numarası en fazla 30 karakter olabilir.")]
         public string? PhoneNumber { get; set; }
 

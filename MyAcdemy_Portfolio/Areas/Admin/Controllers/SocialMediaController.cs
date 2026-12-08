@@ -49,7 +49,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.SocialMedias.Find(id);
             if (value == null) return NotFound();
-            // Numarası girilmemiş eski WhatsApp kayıtlarında numarayı wa.me linkinden doldur.
             if (value.IsWhatsApp && string.IsNullOrWhiteSpace(value.PhoneNumber))
             {
                 var digits = new string(value.Url.Split('?')[0].Where(char.IsDigit).ToArray());
@@ -82,8 +81,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             return RedirectToAction("SocialMediaList");
         }
 
-        // WhatsApp için adres girilmez: telefon numarasından https://wa.me/<numara> linki üretilir.
-        // Diğer platformlarda telefon alanı boşaltılır.
         private void PrepareWhatsApp(SocialMedia socialMedia)
         {
             if (!socialMedia.IsWhatsApp)
@@ -96,7 +93,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             socialMedia.PhoneNumber = socialMedia.PhoneNumber?.Trim();
             var digits = new string((socialMedia.PhoneNumber ?? "").Where(char.IsDigit).ToArray());
 
-            // Türkiye numaraları: 0555... veya 555... yazılırsa başına 90 eklenir.
             if (digits.Length == 11 && digits.StartsWith("0")) digits = "9" + digits;
             else if (digits.Length == 10 && digits.StartsWith("5")) digits = "90" + digits;
 
@@ -108,7 +104,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 return;
             }
 
-            // Mevcut linkteki hazır mesaj (?text=...) korunur.
             var query = socialMedia.Url ?? "";
             query = query.Contains("wa.me/") && query.Contains('?') ? query[query.IndexOf('?')..] : "";
             socialMedia.Url = "https://wa.me/" + digits + query;

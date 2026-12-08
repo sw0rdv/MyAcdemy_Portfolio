@@ -44,7 +44,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
 
             if (result == PasswordVerificationResult.Failed)
             {
-                await Task.Delay(1000); // kaba kuvvet denemelerini yavaşlatır
+                await Task.Delay(1000);
                 ViewBag.ReturnUrl = returnUrl;
                 ViewBag.Error = "Kullanıcı adı veya şifre hatalı.";
                 return View();
