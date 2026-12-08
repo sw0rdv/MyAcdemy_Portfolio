@@ -24,12 +24,6 @@
             <div class="col-lg-4 text-center text-lg-end">
                 <div class="d-inline-flex flex-wrap gap-2">
                     @await Component.InvokeAsync("_DefaultSocialMediaComponentPartial", new { variant = "buttons" })
-                    @if (!string.IsNullOrEmpty(Model.Email))
-                    {
-                        <a href="mailto:@Model.Email" class="social-btn" aria-label="E-posta">
-                            <i class="bi bi-envelope"></i>
-                        </a>
-                    }
                 </div>
             </div>
         </div>

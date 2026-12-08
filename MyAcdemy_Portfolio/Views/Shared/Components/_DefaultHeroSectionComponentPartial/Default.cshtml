@@ -1,6 +1,5 @@
 ﻿@model MyAcdemy_Portfolio.Entities.HeroSection
 @{
-    var contact = (MyAcdemy_Portfolio.Entities.Contact)ViewBag.Contact;
     var sentences = (Model.TypingTexts ?? "")
         .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     var sentencesJson = System.Text.Json.JsonSerializer.Serialize(sentences);
@@ -37,12 +36,6 @@
                 <div class="d-flex align-items-center flex-wrap gap-2 pt-2">
                     <span class="text-secondary small fw-medium me-2">Bağlantılar:</span>
                     @await Component.InvokeAsync("_DefaultSocialMediaComponentPartial", new { variant = "buttons" })
-                    @if (!string.IsNullOrEmpty(contact.Email))
-                    {
-                        <a href="mailto:@contact.Email" class="social-btn" aria-label="E-posta Gönder">
-                            <i class="bi bi-envelope"></i>
-                        </a>
-                    }
                 </div>
             </div>
             <div class="col-lg-5 reveal-on-scroll">
