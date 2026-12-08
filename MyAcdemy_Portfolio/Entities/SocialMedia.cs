@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MyAcdemy_Portfolio.Entities
 {
@@ -14,6 +15,13 @@ namespace MyAcdemy_Portfolio.Entities
         [Url(ErrorMessage = "Geçerli bir adres giriniz (https://...).")]
         [StringLength(300)]
         public string Url { get; set; } = "";
+
+        // Yalnızca WhatsApp için: sitede bu numara yazılır, Url ise numaradan (wa.me) üretilir.
+        [StringLength(30, ErrorMessage = "Telefon numarası en fazla 30 karakter olabilir.")]
+        public string? PhoneNumber { get; set; }
+
+        [NotMapped]
+        public bool IsWhatsApp => IconClass == "bi-whatsapp";
 
         [Required(ErrorMessage = "İkon seçiniz.")]
         [StringLength(50)]

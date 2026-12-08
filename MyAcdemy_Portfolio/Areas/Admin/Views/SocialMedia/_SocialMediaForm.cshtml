@@ -47,13 +47,22 @@
                     </div>
                     <span asp-validation-for="PlatformName"></span>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-9" id="urlField" style="@(Model.IsWhatsApp ? "display:none" : "")">
                     <label asp-for="Url" class="form-label">Profil Adresi <span class="req">*</span></label>
                     <div class="input-icon-wrap">
                         <i class="bi bi-link-45deg"></i>
                         <input asp-for="Url" class="form-control" placeholder="https://github.com/kullaniciadi" />
                     </div>
                     <span asp-validation-for="Url"></span>
+                </div>
+                <div class="col-md-9" id="phoneField" style="@(Model.IsWhatsApp ? "" : "display:none")">
+                    <label asp-for="PhoneNumber" class="form-label">Telefon Numarası <span class="req">*</span></label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-telephone"></i>
+                        <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="+90 555 123 45 67" />
+                    </div>
+                    <small class="text-secondary">Sitede bu şekilde yazılır; tıklanınca WhatsApp sohbeti açılır (link otomatik oluşturulur).</small>
+                    <span asp-validation-for="PhoneNumber"></span>
                 </div>
                 <div class="col-md-3">
                     <label asp-for="DisplayOrder" class="form-label">Sıra</label>
@@ -85,7 +94,15 @@
         const select = document.getElementById('iconSelect');
         const preview = document.getElementById('iconPreview');
         const name = document.getElementById('platformName');
+        const urlField = document.getElementById('urlField');
+        const phoneField = document.getElementById('phoneField');
+        function toggleWhatsApp() {
+            const isWa = select.value === 'bi-whatsapp';
+            urlField.style.display = isWa ? 'none' : '';
+            phoneField.style.display = isWa ? '' : 'none';
+        }
         select.addEventListener('change', function () {
+            toggleWhatsApp();
             preview.className = 'bi ' + this.value;
             const opt = this.options[this.selectedIndex];
             const isKnown = Array.from(this.options).some(o => o.dataset.name === name.value);

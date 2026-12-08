@@ -437,6 +437,10 @@ namespace MyAcdemy_Portfolio.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.Property<string>("PlatformName")
                         .IsRequired()
                         .HasMaxLength(50)

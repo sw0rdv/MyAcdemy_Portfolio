@@ -43,7 +43,7 @@
                                 </div>
                             </td>
                             <td class="hide-sm">
-                                <a href="@item.Url" target="_blank" rel="noopener" class="text-decoration-none d-inline-block text-truncate" style="max-width:320px;">@item.Url</a>
+                                <a href="@item.Url" target="_blank" rel="noopener" class="text-decoration-none d-inline-block text-truncate" style="max-width:320px;">@(item.IsWhatsApp && !string.IsNullOrEmpty(item.PhoneNumber) ? item.PhoneNumber : item.Url)</a>
                             </td>
                             <td>
                                 @if (item.IsActive)

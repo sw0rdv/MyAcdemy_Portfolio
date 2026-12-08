@@ -36,6 +36,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult CreateSocialMedia(SocialMedia socialMedia)
         {
+            PrepareWhatsApp(socialMedia);
             if (!ModelState.IsValid) return View(socialMedia);
             _context.SocialMedias.Add(socialMedia);
             _context.SaveChanges();
@@ -48,6 +49,12 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.SocialMedias.Find(id);
             if (value == null) return NotFound();
+            // Numarası girilmemiş eski WhatsApp kayıtlarında numarayı wa.me linkinden doldur.
+            if (value.IsWhatsApp && string.IsNullOrWhiteSpace(value.PhoneNumber))
+            {
+                var digits = new string(value.Url.Split('?')[0].Where(char.IsDigit).ToArray());
+                if (digits.Length >= 10) value.PhoneNumber = "+" + digits;
+            }
             return View(value);
         }
 
@@ -55,6 +62,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult UpdateSocialMedia(SocialMedia socialMedia)
         {
+            PrepareWhatsApp(socialMedia);
             if (!ModelState.IsValid) return View(socialMedia);
             _context.SocialMedias.Update(socialMedia);
             _context.SaveChanges();
@@ -72,6 +80,38 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 TempData["Success"] = "Sosyal medya hesabı silindi.";
             }
             return RedirectToAction("SocialMediaList");
+        }
+
+        // WhatsApp için adres girilmez: telefon numarasından https://wa.me/<numara> linki üretilir.
+        // Diğer platformlarda telefon alanı boşaltılır.
+        private void PrepareWhatsApp(SocialMedia socialMedia)
+        {
+            if (!socialMedia.IsWhatsApp)
+            {
+                socialMedia.PhoneNumber = null;
+                return;
+            }
+
+            ModelState.Remove(nameof(SocialMedia.Url));
+            socialMedia.PhoneNumber = socialMedia.PhoneNumber?.Trim();
+            var digits = new string((socialMedia.PhoneNumber ?? "").Where(char.IsDigit).ToArray());
+
+            // Türkiye numaraları: 0555... veya 555... yazılırsa başına 90 eklenir.
+            if (digits.Length == 11 && digits.StartsWith("0")) digits = "9" + digits;
+            else if (digits.Length == 10 && digits.StartsWith("5")) digits = "90" + digits;
+
+            if (digits.Length < 10 || digits.Length > 15)
+            {
+                ModelState.AddModelError(nameof(SocialMedia.PhoneNumber),
+                    "Geçerli bir telefon numarası giriniz. Örn: +90 555 123 45 67");
+                socialMedia.Url = "";
+                return;
+            }
+
+            // Mevcut linkteki hazır mesaj (?text=...) korunur.
+            var query = socialMedia.Url ?? "";
+            query = query.Contains("wa.me/") && query.Contains('?') ? query[query.IndexOf('?')..] : "";
+            socialMedia.Url = "https://wa.me/" + digits + query;
         }
 
         public IActionResult ToggleStatus(int id)
