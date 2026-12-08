@@ -366,3 +366,6 @@ MyAcdemy_Portfolio/wwwroot/uploads/
 
 # Yayın veritabanı bağlantısı (şifre içerir)
 appsettings.Production.json
+
+# Yayın betiği sunucu bilgileri
+deploy/deploy.local.json

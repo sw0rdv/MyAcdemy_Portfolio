@@ -1,0 +1,6 @@
+{
+  "User": "ftp-kullanici-adi",
+  "FtpHost": "sunucu-ip-veya-adresi",
+  "SitePath": "httpdocs",
+  "SiteUrl": "https://alan-adiniz.com"
+}

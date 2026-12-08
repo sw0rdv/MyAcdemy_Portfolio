@@ -1,13 +1,19 @@
 ﻿param(
-    [string]$Password = $env:FTP_PASS,
-    [string]$User = "ozgurnur",
-    [string]$FtpHost = "77.245.148.187",
-    [string]$SitePath = "httpdocs",
-    [string]$SiteUrl = "https://ozgurnurivural.com"
+    [string]$Password = $env:FTP_PASS
 )
 
 $ErrorActionPreference = "Stop"
 if (-not $Password) { throw "FTP şifresi gerekli: -Password '...' veya FTP_PASS ortam değişkeni." }
+
+$settingsFile = Join-Path $PSScriptRoot "deploy.local.json"
+if (-not (Test-Path $settingsFile)) {
+    throw "deploy\deploy.local.json bulunamadı. deploy.local.example.json dosyasını kopyalayıp sunucu bilgilerini girin."
+}
+$settings = [IO.File]::ReadAllText($settingsFile, [Text.Encoding]::UTF8) | ConvertFrom-Json
+$User = $settings.User
+$FtpHost = $settings.FtpHost
+$SitePath = $settings.SitePath
+$SiteUrl = $settings.SiteUrl
 
 $project = Join-Path $PSScriptRoot "..\MyAcdemy_Portfolio\MyAcdemy_Portfolio.csproj"
 $out = Join-Path $env:TEMP "portfolio-publish"
