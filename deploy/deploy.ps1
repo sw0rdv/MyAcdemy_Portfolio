@@ -39,12 +39,13 @@ try {
     foreach ($f in $files) {
         $rel = $f.FullName.Substring($out.Length).TrimStart('\').Replace('\', '/')
         $relUrl = ($rel.Split('/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/'
-        [void]$cfg.AppendLine("upload-file = `"$(& $esc $f.FullName)`"")
+        [void]$cfg.AppendLine("upload-file = `"$(& $esc $rel)`"")
         [void]$cfg.AppendLine("url = `"$base/$relUrl`"")
     }
     $list = Join-Path $work "files.cfg"
     [IO.File]::WriteAllText($list, $cfg.ToString(), $utf8)
-    & curl.exe -s -S --ftp-pasv --ftp-create-dirs --retry 3 -K $auth -K $list
+    Push-Location $out
+    try { & curl.exe -s -S --ftp-pasv --ftp-create-dirs --retry 3 -K $auth -K $list } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw "Yükleme sırasında hata (curl $LASTEXITCODE). Site bakım modunda kaldı; betiği tekrar çalıştırın." }
     Write-Host "    $($files.Count) dosya yüklendi."
 
