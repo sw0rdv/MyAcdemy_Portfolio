@@ -22,6 +22,21 @@ namespace MyAcdemy_Portfolio.Entities
         [NotMapped]
         public bool IsWhatsApp => IconClass == "bi-whatsapp";
 
+        [NotMapped]
+        public string DisplayText
+        {
+            get
+            {
+                if (IsWhatsApp)
+                {
+                    if (!string.IsNullOrWhiteSpace(PhoneNumber)) return PhoneNumber;
+                    var digits = new string(Url.Split('?')[0].Where(char.IsDigit).ToArray());
+                    if (digits.Length >= 10) return "+" + digits;
+                }
+                return Url.Replace("https://", "").Replace("http://", "").Replace("www.", "").TrimEnd('/');
+            }
+        }
+
         [Required(ErrorMessage = "İkon seçiniz.")]
         [StringLength(50)]
         public string IconClass { get; set; } = "bi-link-45deg";

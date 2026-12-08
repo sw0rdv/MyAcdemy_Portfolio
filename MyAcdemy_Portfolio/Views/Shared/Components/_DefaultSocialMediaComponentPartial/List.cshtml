@@ -1,14 +1,6 @@
 @model List<MyAcdemy_Portfolio.Entities.SocialMedia>
 @{
     var colors = new[] { "bg-icon-mint", "bg-icon-peach", "bg-icon-red", "bg-icon-blue" };
-    string Clean(string url) => url.Replace("https://", "").Replace("http://", "").Replace("www.", "").TrimEnd('/');
-    string Display(MyAcdemy_Portfolio.Entities.SocialMedia s)
-    {
-        if (!s.IsWhatsApp) return Clean(s.Url);
-        if (!string.IsNullOrWhiteSpace(s.PhoneNumber)) return s.PhoneNumber;
-        var digits = new string(s.Url.Split('?')[0].Where(char.IsDigit).ToArray());
-        return digits.Length >= 10 ? "+" + digits : Clean(s.Url);
-    }
 }
 @for (var i = 0; i < Model.Count; i++)
 {
@@ -19,7 +11,7 @@
         </div>
         <div>
             <div class="text-secondary small fw-medium">@item.PlatformName</div>
-            <a href="@item.Url" target="_blank" rel="noopener" class="text-decoration-none fw-bold text-dark">@Display(item)</a>
+            <a href="@item.Url" target="_blank" rel="noopener" class="text-decoration-none fw-bold text-dark">@item.DisplayText</a>
         </div>
     </div>
 }

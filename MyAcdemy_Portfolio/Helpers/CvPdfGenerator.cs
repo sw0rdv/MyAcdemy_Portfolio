@@ -48,7 +48,7 @@ namespace MyAcdemy_Portfolio.Helpers
             var location = about?.Location ?? contact?.Location;
             var photo = LoadLocalImage(hero?.ImageUrl);
 
-            var links = socials.Select(s => (s.PlatformName, s.Url)).ToList();
+            var links = socials.Select(s => (s.DisplayText, s.Url)).ToList();
             if (links.Count == 0)
             {
                 if (!string.IsNullOrEmpty(contact?.Linkedin)) links.Add(("LinkedIn", contact.Linkedin));
@@ -93,7 +93,7 @@ namespace MyAcdemy_Portfolio.Helpers
                                         for (var i = 0; i < links.Count; i++)
                                         {
                                             if (i > 0) t.Span("   •   ").FontColor(Line);
-                                            t.Hyperlink(ShortUrl(links[i].Url), links[i].Url).FontColor(Blue);
+                                            t.Hyperlink(links[i].DisplayText, links[i].Url).FontColor(Blue);
                                         }
                                     });
                                 }
