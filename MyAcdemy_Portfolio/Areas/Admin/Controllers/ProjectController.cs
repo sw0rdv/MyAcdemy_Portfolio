@@ -46,16 +46,13 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 var error = FileUploadHelper.ValidateImage(imageFile);
                 if (error != null) ModelState.AddModelError("imageFile", error);
             }
-
             if (!ModelState.IsValid)
             {
                 ViewBag.Categories = GetCategories();
                 return View(project);
             }
-
             if (imageFile != null)
                 project.ProjectImageUrl = await FileUploadHelper.SaveAsync(imageFile, _env, "projects", "project");
-
             _context.Projects.Add(project);
             _context.SaveChanges();
             TempData["Success"] = "Proje eklendi.";
@@ -67,7 +64,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.Projects.Find(id);
             if (value == null) return NotFound();
-
             ViewBag.Categories = GetCategories();
             return View(value);
         }
@@ -81,27 +77,21 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 var error = FileUploadHelper.ValidateImage(imageFile);
                 if (error != null) ModelState.AddModelError("imageFile", error);
             }
-
             if (!ModelState.IsValid)
             {
                 ViewBag.Categories = GetCategories();
                 return View(project);
             }
-
             var oldImage = _context.Projects.AsNoTracking()
                 .Where(x => x.ProjectID == project.ProjectID)
                 .Select(x => x.ProjectImageUrl)
                 .FirstOrDefault();
-
             if (imageFile != null)
             {
                 project.ProjectImageUrl = await FileUploadHelper.SaveAsync(imageFile, _env, "projects", "project");
             }
-
-            // Görsel değiştiyse eski yüklenmiş dosyayı sil
             if (oldImage != project.ProjectImageUrl)
                 FileUploadHelper.DeleteIfLocal(oldImage, _env);
-
             _context.Projects.Update(project);
             _context.SaveChanges();
             TempData["Success"] = "Proje güncellendi.";
@@ -121,7 +111,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             return RedirectToAction("ProjectList");
         }
 
-        // Aktif/Pasif durumunu tek tıkla değiştir
         public IActionResult ToggleStatus(int id)
         {
             var value = _context.Projects.Find(id);

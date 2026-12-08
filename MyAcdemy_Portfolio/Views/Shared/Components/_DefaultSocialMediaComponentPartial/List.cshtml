@@ -1,11 +1,8 @@
 @model List<MyAcdemy_Portfolio.Entities.SocialMedia>
 @{
-    var colors = new[] { "bg-icon-mint", "bg-icon-peach", "bg-icon-purple", "bg-icon-blue" };
-
-    // "https://linkedin.com/in/x" -> "linkedin.com/in/x"
+    var colors = new[] { "bg-icon-mint", "bg-icon-peach", "bg-icon-red", "bg-icon-blue" };
     string Clean(string url) => url.Replace("https://", "").Replace("http://", "").Replace("www.", "").TrimEnd('/');
 }
-@* İletişim bölümündeki satırlar *@
 @for (var i = 0; i < Model.Count; i++)
 {
     var item = Model[i];

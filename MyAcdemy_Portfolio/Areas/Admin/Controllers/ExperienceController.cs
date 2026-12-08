@@ -18,7 +18,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
 
         public IActionResult ExperienceList()
         {
-            // Tarih sırası: en yeni başlangıç yılı en üstte
             var values = _context.Experiences
                 .OrderByDescending(x => x.StartYear)
                 .ThenByDescending(x => x.ExperienceID)
@@ -32,7 +31,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             return View(new Experience { IsActive = true, StartYear = DateTime.Now.Year });
         }
 
-        // Eski (yazım hatalı) adres bozulmasın
         public IActionResult CreateExprience() => RedirectToAction("CreateExperience");
 
         [HttpPost]
@@ -40,7 +38,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult CreateExperience(Experience experience)
         {
             if (!ModelState.IsValid) return View(experience);
-
             _context.Experiences.Add(experience);
             _context.SaveChanges();
             TempData["Success"] = "Deneyim eklendi.";
@@ -60,7 +57,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult UpdateExperience(Experience experience)
         {
             if (!ModelState.IsValid) return View(experience);
-
             _context.Experiences.Update(experience);
             _context.SaveChanges();
             TempData["Success"] = "Deneyim güncellendi.";

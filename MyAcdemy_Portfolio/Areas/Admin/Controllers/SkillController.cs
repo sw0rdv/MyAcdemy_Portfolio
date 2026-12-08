@@ -20,7 +20,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var values = _context.Skills
                 .OrderBy(x => x.SkillCategory)
-                .ThenByDescending(x => x.Percentage)
+                .ThenBy(x => x.SkillID)
                 .ToList();
             return View(values);
         }
@@ -29,7 +29,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult CreateSkill()
         {
             ViewBag.Groups = GetGroups();
-            return View(new Skill { IsActive = true, Percentage = 50 });
+            return View(new Skill { IsActive = true });
         }
 
         [HttpPost]
@@ -41,7 +41,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 ViewBag.Groups = GetGroups();
                 return View(skill);
             }
-
             _context.Skills.Add(skill);
             _context.SaveChanges();
             TempData["Success"] = "Yetenek eklendi.";
@@ -53,7 +52,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.Skills.Find(id);
             if (value == null) return NotFound();
-
             ViewBag.Groups = GetGroups();
             return View(value);
         }
@@ -67,7 +65,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 ViewBag.Groups = GetGroups();
                 return View(skill);
             }
-
             _context.Skills.Update(skill);
             _context.SaveChanges();
             TempData["Success"] = "Yetenek güncellendi.";
@@ -86,7 +83,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             return RedirectToAction("SkillList");
         }
 
-        // Formda öneri olarak gösterilecek mevcut grup adları
         private List<string> GetGroups()
         {
             return _context.Skills.Select(x => x.SkillCategory).Distinct().OrderBy(x => x).ToList();

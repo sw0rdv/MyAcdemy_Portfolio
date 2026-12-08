@@ -14,8 +14,6 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            // CV yüklenmişse "CV İndir" butonu gösterilir
-            ViewBag.HasCv = _context.Settings.Any(x => x.CvFilePath != null);
             ViewBag.NameSurname = _context.HeroSections.Select(x => x.Title).FirstOrDefault()
                                   ?? _context.Abouts.Select(x => x.NameSurname).FirstOrDefault()
                                   ?? "Portfolyo";

@@ -1,8 +1,6 @@
 @model List<IGrouping<string, MyAcdemy_Portfolio.Entities.Skill>>
 @{
-    var colors = new[] { "bg-icon-purple", "bg-icon-blue", "bg-icon-mint", "bg-icon-peach" };
-
-    // Grup adına göre uygun ikon (bilinmeyen gruplar için genel ikon)
+    var colors = new[] { "bg-icon-red", "bg-icon-blue", "bg-icon-mint", "bg-icon-peach" };
     string Icon(string group)
     {
         var g = group.ToLowerInvariant();
@@ -15,8 +13,6 @@
         return "bi-code-slash";
     }
 }
-
-<!-- Technical Skills Section -->
 <section id="skills" style="background-color: var(--bg-secondary);">
     <div class="container">
         <div class="text-center mb-5 reveal-on-scroll">
@@ -24,12 +20,10 @@
             <h2 class="section-title">Yeteneklerim</h2>
             <p class="section-subtitle">Fikirleri çalışan yazılımlara dönüştürürken kullandığım teknolojiler.</p>
         </div>
-
         @if (!Model.Any())
         {
             <p class="text-center text-secondary">Yetenekler yakında eklenecek.</p>
         }
-
         <div class="row g-4">
             @for (var i = 0; i < Model.Count; i++)
             {
@@ -42,50 +36,39 @@
                             </div>
                             <h4 class="fs-5 fw-bold mb-0">@group.Key</h4>
                         </div>
-
-                        @foreach (var skill in group)
-                        {
-                            <div class="skill-level mb-3">
-                                <div class="d-flex justify-content-between small mb-1">
-                                    <span class="fw-semibold text-dark">@skill.SkillName</span>
-                                    <span class="text-secondary fw-semibold">%@skill.Percentage</span>
-                                </div>
-                                <div class="skill-track" role="progressbar" aria-label="@skill.SkillName"
-                                     aria-valuenow="@skill.Percentage" aria-valuemin="0" aria-valuemax="100">
-                                    <span class="skill-fill" style="--pct:@(skill.Percentage)%;"></span>
-                                </div>
-                            </div>
-                        }
+                        <div class="skill-chips">
+                            @foreach (var skill in group)
+                            {
+                                <span class="skill-chip">@skill.SkillName</span>
+                            }
+                        </div>
                     </div>
                 </div>
             }
         </div>
     </div>
 </section>
-
 <style>
-    .skill-track {
-        height: 8px;
-        background: #EEF0F6;
-        border-radius: 99px;
-        overflow: hidden;
+    .skill-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
     }
-
-    .skill-fill {
-        display: block;
-        height: 100%;
-        width: 0;
-        border-radius: 99px;
-        background: linear-gradient(90deg, #A99FEA, #6A5DCB);
-        transition: width 1.1s cubic-bezier(.2, .8, .2, 1);
+    .skill-chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        font-size: .9rem;
+        font-weight: 600;
+        transition: var(--transition-smooth);
     }
-
-    /* Kart ekrana girince (reveal-on-scroll -> revealed) çubuklar dolar */
-    .revealed .skill-fill {
-        width: var(--pct);
-    }
-
-    @@media (prefers-reduced-motion: reduce) {
-        .skill-fill { transition: none; }
-    }
+        .skill-chip:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
 </style>

@@ -8,7 +8,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
     [Area("Admin")]
     public class AboutController : Controller
     {
-        
         private readonly PortfolioContext DbContext;
 
         public AboutController(PortfolioContext dbContext)
@@ -25,7 +24,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult UpdateAbout(int id)
         {
             var values = DbContext.Abouts.FirstOrDefault();
-
             return View(values);
         }
         [HttpPost]

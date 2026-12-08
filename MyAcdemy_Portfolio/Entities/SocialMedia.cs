@@ -8,7 +8,7 @@ namespace MyAcdemy_Portfolio.Entities
 
         [Required(ErrorMessage = "Platform adı zorunludur.")]
         [StringLength(50, ErrorMessage = "Platform adı en fazla 50 karakter olabilir.")]
-        public string PlatformName { get; set; } = "";     // Örn: GitHub
+        public string PlatformName { get; set; } = "";
 
         [Required(ErrorMessage = "Profil adresi zorunludur.")]
         [Url(ErrorMessage = "Geçerli bir adres giriniz (https://...).")]
@@ -17,11 +17,11 @@ namespace MyAcdemy_Portfolio.Entities
 
         [Required(ErrorMessage = "İkon seçiniz.")]
         [StringLength(50)]
-        public string IconClass { get; set; } = "bi-link-45deg";   // Bootstrap Icons sınıfı, örn: bi-github
+        public string IconClass { get; set; } = "bi-link-45deg";
 
         [Range(0, 100, ErrorMessage = "Sıra 0 ile 100 arasında olmalıdır.")]
         public int DisplayOrder { get; set; }
 
-        public bool IsActive { get; set; } = true;          // Pasifse sitede görünmez
+        public bool IsActive { get; set; } = true;
     }
 }

@@ -1,9 +1,7 @@
 @model List<MyAcdemy_Portfolio.Entities.Education>
 @{
-    var colors = new[] { "bg-icon-purple", "bg-icon-mint", "bg-icon-blue", "bg-icon-peach" };
+    var colors = new[] { "bg-icon-red", "bg-icon-mint", "bg-icon-blue", "bg-icon-peach" };
 }
-
-<!-- Education Section -->
 <section id="education" style="background-color: var(--bg-secondary);">
     <div class="container">
         <div class="text-center mb-5 reveal-on-scroll">
@@ -11,7 +9,6 @@
             <h2 class="section-title">Eğitim Hayatım</h2>
             <p class="section-subtitle">Yazılım dünyasına uzanan yolculuğumun akademik temelleri.</p>
         </div>
-
         <div class="timeline-container">
             @for (var i = 0; i < Model.Count; i++)
             {
@@ -22,7 +19,6 @@
                     <div class=""text-primary fw-semibold small mb-2"">{System.Net.WebUtility.HtmlEncode(item.SubTitle)}</div>
                     <p class=""text-secondary small mb-0"">{System.Net.WebUtility.HtmlEncode(item.Description)}</p>
                 </div>";
-
                 <div class="timeline-item row align-items-center g-4 reveal-on-scroll">
                     @if (i % 2 == 0)
                     {

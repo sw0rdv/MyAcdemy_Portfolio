@@ -20,7 +20,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             var model = new DashboardViewModel
             {
                 AdminName = _context.Abouts.Select(a => a.NameSurname).FirstOrDefault() ?? "Admin",
-
                 TotalProjectCount = _context.Projects.Count(),
                 ActiveProjectCount = _context.Projects.Count(x => x.IsActive),
                 SkillCount = _context.Skills.Count(),
@@ -28,19 +27,15 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                 EducationCount = _context.Educations.Count(),
                 TotalMessageCount = _context.Messages.Count(),
                 UnreadMessageCount = _context.Messages.Count(x => !x.IsRead),
-
                 LastMessages = _context.Messages
                     .OrderByDescending(x => x.SendDate)
                     .Take(5)
                     .ToList(),
-
                 LastProjects = _context.Projects
                     .Include(x => x.Category)
                     .OrderByDescending(x => x.ProjectID)
                     .Take(3)
                     .ToList(),
-
-                // Kategori bazında proje sayısı (projesi olmayan kategoriler de 0 ile görünsün diye kategoriden başlıyoruz)
                 CategorySummary = _context.Categories
                     .GroupJoin(_context.Projects, c => c.CategoryID, p => p.CategoryID,
                         (c, projects) => new CategoryProjectCount
@@ -52,7 +47,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
                     .OrderByDescending(x => x.ProjectCount)
                     .ToList()
             };
-
             return View(model);
         }
     }

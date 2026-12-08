@@ -23,7 +23,6 @@ namespace MyAcdemy_Portfolio.Entities
 
         public bool IsActive { get; set; } = true;
 
-        // Foreign key + navigation property (bire-çok)
         [Range(1, int.MaxValue, ErrorMessage = "Lütfen bir kategori seçiniz.")]
         public int CategoryID { get; set; }
         public Category? Category { get; set; }

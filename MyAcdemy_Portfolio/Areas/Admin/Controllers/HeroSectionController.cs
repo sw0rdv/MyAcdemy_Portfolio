@@ -17,7 +17,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         [HttpGet]
         public IActionResult UpdateHeroSection()
         {
-            // Tek kayıt mantığı: varsa ilk kaydı getir, yoksa boş form aç
             var value = _context.HeroSections.FirstOrDefault() ?? new HeroSection();
             return View(value);
         }
@@ -29,12 +28,10 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             {
                 return View(heroSection);
             }
-
             if (heroSection.HeroSectionId == 0)
                 _context.HeroSections.Add(heroSection);
             else
                 _context.HeroSections.Update(heroSection);
-
             _context.SaveChanges();
             TempData["Success"] = "Ana sayfa giriş bölümü güncellendi.";
             return RedirectToAction("UpdateHeroSection");

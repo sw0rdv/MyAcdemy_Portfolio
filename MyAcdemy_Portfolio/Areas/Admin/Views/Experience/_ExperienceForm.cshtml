@@ -1,17 +1,14 @@
 @model MyAcdemy_Portfolio.Entities.Experience
 @{
     var workTypes = new List<string> { "Tam Zamanlı", "Yarı Zamanlı", "Staj", "Freelance", "Uzaktan", "Hibrit" };
-    // Kayıtlı değer listede yoksa kaybolmasın diye ekle
     if (!string.IsNullOrWhiteSpace(Model?.WorkType) && !workTypes.Contains(Model.WorkType))
     {
         workTypes.Insert(0, Model.WorkType);
     }
 }
-
 <div class="form-card">
     <form asp-area="Admin" asp-controller="Experience" asp-action="@ViewData["FormAction"]" method="post">
         <input type="hidden" asp-for="ExperienceID" />
-
         <div class="form-card-header">
             <div class="form-card-icon"><i class="bi bi-briefcase"></i></div>
             <div>
@@ -19,10 +16,8 @@
                 <small class="text-secondary">Açıklamada her satır sitede ayrı bir madde olarak görünür.</small>
             </div>
         </div>
-
         <div class="form-card-body">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
-
             <div class="row g-4">
                 <div class="col-md-6">
                     <label asp-for="Title" class="form-label">Pozisyon / Ünvan <span class="req">*</span></label>
@@ -32,7 +27,6 @@
                     </div>
                     <span asp-validation-for="Title"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="CompanyName" class="form-label">Şirket Adı</label>
                     <div class="input-icon-wrap">
@@ -41,7 +35,6 @@
                     </div>
                     <span asp-validation-for="CompanyName"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="SideTitle" class="form-label">Alt Başlık</label>
                     <div class="input-icon-wrap">
@@ -50,7 +43,6 @@
                     </div>
                     <span asp-validation-for="SideTitle"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="WorkType" class="form-label">Çalışma Tipi <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -65,7 +57,6 @@
                     </div>
                     <span asp-validation-for="WorkType"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="Duration" class="form-label">Tarih Aralığı (sitede görünen) <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -74,7 +65,6 @@
                     </div>
                     <span asp-validation-for="Duration"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="StartYear" class="form-label">Başlangıç Yılı (sıralama için) <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -83,14 +73,12 @@
                     </div>
                     <span asp-validation-for="StartYear"></span>
                 </div>
-
                 <div class="col-12">
                     <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
                     <textarea asp-for="Description" class="form-control" rows="5"
                               placeholder="Her satıra bir görev / sorumluluk yazın..."></textarea>
                     <span asp-validation-for="Description"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label class="form-label">Durum</label>
                     <div class="status-box">
@@ -105,7 +93,6 @@
                 </div>
             </div>
         </div>
-
         <div class="form-card-footer">
             <a href="/Admin/Experience/ExperienceList" class="btn btn-soft"><i class="bi bi-arrow-left me-1"></i> Vazgeç</a>
             <button type="submit" class="btn btn-accent"><i class="bi bi-check2-circle me-1"></i> Kaydet</button>

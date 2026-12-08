@@ -3,7 +3,6 @@
     ViewData["Title"] = "Deneyimler";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="list-card">
     <div class="list-card-header">
         <div class="form-card-icon"><i class="bi bi-briefcase"></i></div>
@@ -15,7 +14,6 @@
             <a href="/Admin/Experience/CreateExperience" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i> Yeni Deneyim</a>
         </div>
     </div>
-
     @if (!Model.Any())
     {
         <div class="empty-state"><i class="bi bi-briefcase"></i>Henüz deneyim eklenmedi.</div>

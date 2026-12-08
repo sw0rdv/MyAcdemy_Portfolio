@@ -18,11 +18,11 @@ namespace MyAcdemy_Portfolio.Entities
 
         [Required(ErrorMessage = "Tarih aralığı zorunludur.")]
         [StringLength(50, ErrorMessage = "Tarih aralığı en fazla 50 karakter olabilir.")]
-        public string Duration { get; set; } = "";        // Görünen metin: 2021 - 2025
+        public string Duration { get; set; } = "";
 
         [Range(1950, 2100, ErrorMessage = "Başlangıç yılı 1950 ile 2100 arasında olmalıdır.")]
-        public int StartYear { get; set; }                 // Tarih sıralaması için
+        public int StartYear { get; set; }
 
-        public bool IsActive { get; set; } = true;          // Pasifse sitede görünmez
+        public bool IsActive { get; set; } = true;
     }
 }

@@ -4,7 +4,6 @@ using MyAcdemy_Portfolio.Entities;
 
 namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
 {
-    // Sertifikalarım yönetimi
     [Area("Admin")]
     public class CertificateController : Controller
     {
@@ -39,7 +38,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             {
                 return View(certificate);
             }
-
             _context.Certificates.Add(certificate);
             _context.SaveChanges();
             return RedirectToAction("CertificateList");
@@ -49,7 +47,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.Certificates.Find(id);
             if (value == null) return RedirectToAction("CertificateList");
-
             _context.Certificates.Remove(value);
             _context.SaveChanges();
             return RedirectToAction("CertificateList");
@@ -60,7 +57,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.Certificates.Find(id);
             if (value == null) return RedirectToAction("CertificateList");
-
             return View(value);
         }
 
@@ -71,7 +67,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
             {
                 return View(certificate);
             }
-
             _context.Certificates.Update(certificate);
             _context.SaveChanges();
             return RedirectToAction("CertificateList");

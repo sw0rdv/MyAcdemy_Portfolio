@@ -62,6 +62,32 @@ namespace MyAcdemy_Portfolio.Migrations
                     b.ToTable("Abouts");
                 });
 
+            modelBuilder.Entity("MyAcdemy_Portfolio.Entities.AdminUser", b =>
+                {
+                    b.Property<int>("AdminUserID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AdminUserID"));
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("AdminUserID");
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("AdminUsers");
+                });
+
             modelBuilder.Entity("MyAcdemy_Portfolio.Entities.Category", b =>
                 {
                     b.Property<int>("CategoryID")
@@ -352,12 +378,6 @@ namespace MyAcdemy_Portfolio.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SettingID"));
 
-                    b.Property<string>("CvFilePath")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("CvUpdatedDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<string>("MetaDescription")
                         .HasMaxLength(160)
                         .HasColumnType("nvarchar(160)");
@@ -382,9 +402,6 @@ namespace MyAcdemy_Portfolio.Migrations
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
-
-                    b.Property<int>("Percentage")
-                        .HasColumnType("int");
 
                     b.Property<string>("SkillCategory")
                         .IsRequired()

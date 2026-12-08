@@ -15,7 +15,6 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            // Sekme başlığı ve meta açıklama Ayarlar ekranından gelir
             var setting = _context.Settings.FirstOrDefault() ?? new Setting { SiteTitle = "Portfolyo" };
             return View(setting);
         }

@@ -1,11 +1,8 @@
 @model MyAcdemy_Portfolio.Entities.About
 @{
-    // Açıklamadaki her satır ayrı paragraf olarak gösterilir
     var paragraphs = (Model.Description ?? "")
         .Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 }
-
-<!-- About Me Section -->
 <section id="about">
     <div class="container">
         <div class="text-center mb-5 reveal-on-scroll">
@@ -13,13 +10,11 @@
             <h2 class="section-title">Hakkımda</h2>
             <p class="section-subtitle">Teknolojiye duyduğum merakı, insanlara değer katan yazılımlara dönüştürüyorum.</p>
         </div>
-
         <div class="row g-5 align-items-center">
-            <!-- Left: Personal Details Card -->
             <div class="col-lg-5 reveal-on-scroll">
                 <div class="about-visual-box">
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <div class="float-icon-box bg-icon-purple" style="width: 52px; height: 52px; font-size: 1.4rem;">
+                        <div class="float-icon-box bg-icon-red" style="width: 52px; height: 52px; font-size: 1.4rem;">
                             <i class="bi bi-person-badge"></i>
                         </div>
                         <div>
@@ -27,7 +22,6 @@
                             <span class="text-secondary small">@Model.JobTitle</span>
                         </div>
                     </div>
-
                     <div class="info-list">
                         <div class="info-list-item">
                             <span class="info-label"><i class="bi bi-person me-2"></i>Ad Soyad</span>
@@ -50,11 +44,10 @@
                             <span class="info-value">@Model.Email</span>
                         </div>
                     </div>
-
                     @if (Model.OpentoWork)
                     {
                         <div class="mt-4 pt-2">
-                            <div class="p-3 rounded-4" style="background-color: var(--lavender-accent);">
+                            <div class="p-3 rounded-4" style="background-color: var(--accent-tint);">
                                 <div class="d-flex align-items-center gap-2 text-dark small fw-semibold">
                                     <i class="bi bi-check-circle-fill text-success"></i> Yeni projelere ve iş birliklerine açık
                                 </div>
@@ -63,20 +56,16 @@
                     }
                 </div>
             </div>
-
-            <!-- Right: Biography & Highlight Cards -->
             <div class="col-lg-7 reveal-on-scroll">
                 <div class="pe-lg-3">
                     @for (var p = 0; p < paragraphs.Length; p++)
                     {
                         <p class="fs-6 text-secondary @(p == paragraphs.Length - 1 ? "mb-4" : "mb-3")">@paragraphs[p]</p>
                     }
-
-                    <!-- Three Small Highlight Cards -->
                     <div class="row g-3">
                         <div class="col-md-4">
                             <div class="highlight-card">
-                                <div class="float-icon-box bg-icon-purple mb-3">
+                                <div class="float-icon-box bg-icon-red mb-3">
                                     <i class="bi bi-cpu"></i>
                                 </div>
                                 <h5 class="fs-6 fw-bold mb-1">Modern Teknolojiler</h5>

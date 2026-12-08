@@ -14,10 +14,9 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            // Sadece aktif yetenekler, grup adına göre gruplanmış (GroupBy)
             var groups = _context.Skills
                 .Where(x => x.IsActive)
-                .OrderByDescending(x => x.Percentage)
+                .OrderBy(x => x.SkillID)
                 .ToList()
                 .GroupBy(x => x.SkillCategory)
                 .ToList();

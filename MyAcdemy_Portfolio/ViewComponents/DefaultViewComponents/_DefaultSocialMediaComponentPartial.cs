@@ -3,11 +3,6 @@ using MyAcdemy_Portfolio.Context;
 
 namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
 {
-    /// <summary>
-    /// Aktif sosyal medya hesaplarını gösterir. Üç yerde kullanılır:
-    ///  - variant = "buttons" : ikon butonları (ana sayfa giriş bölümü ve footer)
-    ///  - variant = "list"    : İletişim bölümündeki satırlar
-    /// </summary>
     public class _DefaultSocialMediaComponentPartial : ViewComponent
     {
         private readonly PortfolioContext _context;
@@ -24,7 +19,6 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
                 .OrderBy(x => x.DisplayOrder)
                 .ThenBy(x => x.PlatformName)
                 .ToList();
-
             return View(variant == "list" ? "List" : "Default", values);
         }
     }

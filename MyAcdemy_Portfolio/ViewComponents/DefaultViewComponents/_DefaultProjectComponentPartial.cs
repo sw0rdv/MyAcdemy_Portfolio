@@ -21,7 +21,5 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
                 .ToList();
             return View(values);
         }
-
-
     }
 }

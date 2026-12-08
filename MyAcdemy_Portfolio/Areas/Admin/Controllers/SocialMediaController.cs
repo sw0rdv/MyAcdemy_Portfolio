@@ -37,7 +37,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult CreateSocialMedia(SocialMedia socialMedia)
         {
             if (!ModelState.IsValid) return View(socialMedia);
-
             _context.SocialMedias.Add(socialMedia);
             _context.SaveChanges();
             TempData["Success"] = "Sosyal medya hesabı eklendi.";
@@ -57,7 +56,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult UpdateSocialMedia(SocialMedia socialMedia)
         {
             if (!ModelState.IsValid) return View(socialMedia);
-
             _context.SocialMedias.Update(socialMedia);
             _context.SaveChanges();
             TempData["Success"] = "Sosyal medya hesabı güncellendi.";

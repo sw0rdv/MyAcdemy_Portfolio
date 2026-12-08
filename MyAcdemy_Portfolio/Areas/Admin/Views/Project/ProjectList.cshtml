@@ -3,7 +3,6 @@
     ViewData["Title"] = "Projeler";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="list-card">
     <div class="list-card-header">
         <div class="form-card-icon"><i class="bi bi-grid"></i></div>
@@ -16,7 +15,6 @@
             <a href="/Admin/Project/CreateProject" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i> Yeni Proje</a>
         </div>
     </div>
-
     @if (!Model.Any())
     {
         <div class="empty-state"><i class="bi bi-folder2-open"></i>Henüz proje eklenmedi.</div>
@@ -90,5 +88,4 @@
         </div>
     }
 </div>
-
 <partial name="_TableSearchScript" />

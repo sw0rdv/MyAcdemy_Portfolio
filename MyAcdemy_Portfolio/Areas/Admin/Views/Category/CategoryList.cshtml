@@ -3,7 +3,6 @@
     ViewData["Title"] = "Kategoriler";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="list-card">
     <div class="list-card-header">
         <div class="form-card-icon"><i class="bi bi-tags"></i></div>
@@ -15,7 +14,6 @@
             <a href="/Admin/Category/CreateCategory" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i> Yeni Kategori</a>
         </div>
     </div>
-
     @if (!Model.Any())
     {
         <div class="empty-state"><i class="bi bi-tags"></i>Henüz kategori eklenmedi.</div>

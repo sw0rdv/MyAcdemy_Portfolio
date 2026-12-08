@@ -3,12 +3,9 @@
     ViewData["Title"] = "İletişim Bilgileri";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="content">
     <div class="container-fluid">
         <h4 class="page-title">İletişim Bilgileri</h4>
-
-
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
@@ -19,10 +16,8 @@
                         <div class="card-sub">
                             Sitedeki İletişim bölümünde görünen e-posta, konum ve açıklama bilgilerini buradan güncelleyebilirsiniz.
                         </div>
-
                         <form method="post" asp-area="Admin" asp-controller="Contact" asp-action="UpdateContact">
                             <input type="hidden" asp-for="ContactId" />
-
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label asp-for="Email">E-posta</label>
@@ -32,8 +27,6 @@
                                     <label asp-for="Location">Konum</label>
                                     <input type="text" asp-for="Location" class="form-control" placeholder="İstanbul, Türkiye" />
                                 </div>
-
-                                @* GitHub / LinkedIn artık Sosyal Medya ekranından yönetiliyor; eski değerler silinmesin diye gizli tutulur *@
                                 <input type="hidden" asp-for="Linkedin" />
                                 <input type="hidden" asp-for="Github" />
                                 <div class="col-12 mb-3">
@@ -43,7 +36,6 @@
                                         <a href="/Admin/SocialMedia/SocialMediaList" class="fw-semibold">Sosyal Medya</a> ekranından yönetilir.
                                     </div>
                                 </div>
-
                                 <div class="col-12 mb-3">
                                     <label asp-for="Description">Açıklama</label>
                                     <textarea asp-for="Description" class="form-control" rows="4"></textarea>
@@ -53,7 +45,6 @@
                                     <input type="text" asp-for="SubDescription" class="form-control" />
                                 </div>
                             </div>
-
                             <button type="submit" class="btn btn-success">Kaydet</button>
                             <a href="/Admin/Dashboard/Index" class="btn btn-secondary">Vazgeç</a>
                         </form>

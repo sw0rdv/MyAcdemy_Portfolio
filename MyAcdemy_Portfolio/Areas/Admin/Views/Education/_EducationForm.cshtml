@@ -1,9 +1,7 @@
 @model MyAcdemy_Portfolio.Entities.Education
-
 <div class="form-card">
     <form asp-area="Admin" asp-controller="Education" asp-action="@ViewData["FormAction"]" method="post">
         <input type="hidden" asp-for="EducationID" />
-
         <div class="form-card-header">
             <div class="form-card-icon"><i class="bi bi-mortarboard"></i></div>
             <div>
@@ -11,10 +9,8 @@
                 <small class="text-secondary">Kayıtlar başlangıç yılına göre sıralanır.</small>
             </div>
         </div>
-
         <div class="form-card-body">
             <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
-
             <div class="row g-4">
                 <div class="col-md-6">
                     <label asp-for="Title" class="form-label">Okul <span class="req">*</span></label>
@@ -24,7 +20,6 @@
                     </div>
                     <span asp-validation-for="Title"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="SubTitle" class="form-label">Bölüm</label>
                     <div class="input-icon-wrap">
@@ -33,7 +28,6 @@
                     </div>
                     <span asp-validation-for="SubTitle"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="Duration" class="form-label">Tarih Aralığı (sitede görünen) <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -42,7 +36,6 @@
                     </div>
                     <span asp-validation-for="Duration"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label asp-for="StartYear" class="form-label">Başlangıç Yılı (sıralama için) <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -51,13 +44,11 @@
                     </div>
                     <span asp-validation-for="StartYear"></span>
                 </div>
-
                 <div class="col-12">
                     <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
                     <textarea asp-for="Description" class="form-control" rows="4"></textarea>
                     <span asp-validation-for="Description"></span>
                 </div>
-
                 <div class="col-md-6">
                     <label class="form-label">Durum</label>
                     <div class="status-box">
@@ -72,7 +63,6 @@
                 </div>
             </div>
         </div>
-
         <div class="form-card-footer">
             <a href="/Admin/Education/EducationList" class="btn btn-soft"><i class="bi bi-arrow-left me-1"></i> Vazgeç</a>
             <button type="submit" class="btn btn-accent"><i class="bi bi-check2-circle me-1"></i> Kaydet</button>

@@ -25,10 +25,9 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult UpdateContact(Contact contact)
         {
             if (contact.ContactId == 0)
-                _context.Contacts.Add(contact);   
+                _context.Contacts.Add(contact);
             else
                 _context.Contacts.Update(contact);
-
             _context.SaveChanges();
             TempData["Success"] = "İletişim bilgileri güncellendi.";
             return RedirectToAction("UpdateContact");

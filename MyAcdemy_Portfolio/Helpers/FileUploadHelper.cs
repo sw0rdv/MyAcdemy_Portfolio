@@ -1,19 +1,11 @@
 namespace MyAcdemy_Portfolio.Helpers
 {
-    /// <summary>
-    /// wwwroot/uploads altına güvenli dosya kaydetme.
-    /// - Uzantı ve içerik türü beyaz listeyle kontrol edilir
-    /// - Boyut sınırı uygulanır
-    /// - Dosya adı kullanıcıdan alınmaz, Guid ile benzersiz üretilir (path traversal engellenir)
-    /// - Dosyanın ilk baytları (magic number) gerçek türü doğrulamak için okunur
-    /// </summary>
     public static class FileUploadHelper
     {
         public static readonly string[] ImageExtensions = { ".jpg", ".jpeg", ".png", ".webp" };
-        public const long MaxImageSize = 2 * 1024 * 1024;   // 2 MB
-        public const long MaxPdfSize = 5 * 1024 * 1024;     // 5 MB
+        public const long MaxImageSize = 2 * 1024 * 1024;
+        public const long MaxPdfSize = 5 * 1024 * 1024;
 
-        /// <summary>Görseli doğrular; hata varsa mesajını döner, yoksa null.</summary>
         public static string? ValidateImage(IFormFile file)
         {
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -28,7 +20,6 @@ namespace MyAcdemy_Portfolio.Helpers
             return null;
         }
 
-        /// <summary>PDF'i doğrular; hata varsa mesajını döner, yoksa null.</summary>
         public static string? ValidatePdf(IFormFile file)
         {
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -36,41 +27,31 @@ namespace MyAcdemy_Portfolio.Helpers
                 return "Sadece PDF dosyası yükleyebilirsiniz.";
             if (file.Length == 0 || file.Length > MaxPdfSize)
                 return "PDF boyutu en fazla 5 MB olabilir.";
-
-            // PDF dosyaları "%PDF" ile başlar
             var header = ReadHeader(file, 4);
             if (header.Length < 4 || header[0] != 0x25 || header[1] != 0x50 || header[2] != 0x44 || header[3] != 0x46)
                 return "Dosya içeriği geçerli bir PDF değil.";
             return null;
         }
 
-        /// <summary>Dosyayı wwwroot/uploads/{folder} altına benzersiz adla kaydeder, site içi yolunu döner.</summary>
         public static async Task<string> SaveAsync(IFormFile file, IWebHostEnvironment env, string folder, string prefix)
         {
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
             var directory = Path.Combine(env.WebRootPath, "uploads", folder);
             Directory.CreateDirectory(directory);
-
             var fileName = $"{prefix}_{Guid.NewGuid():N}{ext}";
             var fullPath = Path.Combine(directory, fileName);
-
             using (var stream = new FileStream(fullPath, FileMode.Create))
             {
                 await file.CopyToAsync(stream);
             }
-
             return $"/uploads/{folder}/{fileName}";
         }
 
-        /// <summary>Daha önce bu yardımcıyla yüklenmiş bir dosyayı siler (dış URL'lere dokunmaz).</summary>
         public static void DeleteIfLocal(string? webPath, IWebHostEnvironment env)
         {
             if (string.IsNullOrEmpty(webPath) || !webPath.StartsWith("/uploads/")) return;
-
             var uploadsRoot = Path.GetFullPath(Path.Combine(env.WebRootPath, "uploads"));
             var fullPath = Path.GetFullPath(Path.Combine(env.WebRootPath, webPath.TrimStart('/')));
-
-            // Güvenlik: yalnızca uploads klasörünün içindeki dosyalar silinebilir
             if (fullPath.StartsWith(uploadsRoot) && File.Exists(fullPath))
                 File.Delete(fullPath);
         }

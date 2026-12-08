@@ -1,17 +1,14 @@
 @model List<MyAcdemy_Portfolio.Entities.Certificate>
-
 @{
     ViewData["Title"] = "Sertifikalarım";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="container">
     <br />
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="mb-0">Sertifikalarım</h4>
         <a href="/Admin/Certificate/CreateCertificate" class="btn btn-secondary">Yeni Sertifika Ekle</a>
     </div>
-
     <table class="table table-bordered table-hover align-middle">
         <thead>
             <tr>

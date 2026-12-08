@@ -19,7 +19,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
 
         public IActionResult CategoryList()
         {
-            // Include ile her kategorinin projelerini de getir (proje sayısı için)
             var values = _context.Categories
                 .Include(x => x.Projects)
                 .OrderBy(x => x.CategoryName)
@@ -39,9 +38,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             if (_context.Categories.Any(x => x.CategoryName == category.CategoryName))
                 ModelState.AddModelError(nameof(Category.CategoryName), "Bu isimde bir kategori zaten var.");
-
             if (!ModelState.IsValid) return View(category);
-
             _context.Categories.Add(category);
             _context.SaveChanges();
             TempData["Success"] = "Kategori eklendi.";
@@ -62,9 +59,7 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             if (_context.Categories.Any(x => x.CategoryName == category.CategoryName && x.CategoryID != category.CategoryID))
                 ModelState.AddModelError(nameof(Category.CategoryName), "Bu isimde bir kategori zaten var.");
-
             if (!ModelState.IsValid) return View(category);
-
             _context.Categories.Update(category);
             _context.SaveChanges();
             TempData["Success"] = "Kategori güncellendi.";
@@ -75,14 +70,11 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         {
             var value = _context.Categories.Include(x => x.Projects).FirstOrDefault(x => x.CategoryID == id);
             if (value == null) return RedirectToAction("CategoryList");
-
-            // Projesi olan kategori silinirse projeler de (cascade) silinir; bunu engelle
             if (value.Projects != null && value.Projects.Any())
             {
                 TempData["Error"] = $"\"{value.CategoryName}\" kategorisinde {value.Projects.Count} proje var. Önce projeleri başka kategoriye taşıyın.";
                 return RedirectToAction("CategoryList");
             }
-
             _context.Categories.Remove(value);
             _context.SaveChanges();
             TempData["Success"] = "Kategori silindi.";

@@ -14,7 +14,6 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            // Sadece aktif kayıtlar, tarih sırasına göre (en yeni üstte)
             var values = _context.Experiences
                 .Where(x => x.IsActive)
                 .OrderByDescending(x => x.StartYear)

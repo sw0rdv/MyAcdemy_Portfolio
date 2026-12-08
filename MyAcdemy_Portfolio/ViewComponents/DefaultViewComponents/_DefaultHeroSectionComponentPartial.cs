@@ -15,7 +15,6 @@ namespace MyAcdemy_Portfolio.ViewComponents.DefaultViewComponents
 
         public IViewComponentResult Invoke()
         {
-            // Kayıt yoksa sayfa hata vermesin diye boş nesne
             var value = _context.HeroSections.FirstOrDefault() ?? new HeroSection();
             ViewBag.Contact = _context.Contacts.FirstOrDefault() ?? new Contact();
             return View(value);

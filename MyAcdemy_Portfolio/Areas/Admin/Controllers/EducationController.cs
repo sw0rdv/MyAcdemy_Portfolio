@@ -18,7 +18,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
 
         public IActionResult EducationList()
         {
-            // Tarih sırası: en yeni başlangıç yılı en üstte
             var values = _context.Educations
                 .OrderByDescending(x => x.StartYear)
                 .ThenByDescending(x => x.EducationID)
@@ -37,7 +36,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult CreateEducation(Education education)
         {
             if (!ModelState.IsValid) return View(education);
-
             _context.Educations.Add(education);
             _context.SaveChanges();
             TempData["Success"] = "Eğitim bilgisi eklendi.";
@@ -57,7 +55,6 @@ namespace MyAcdemy_Portfolio.Areas.Admin.Controllers
         public IActionResult UpdateEducation(Education education)
         {
             if (!ModelState.IsValid) return View(education);
-
             _context.Educations.Update(education);
             _context.SaveChanges();
             TempData["Success"] = "Eğitim bilgisi güncellendi.";

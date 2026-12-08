@@ -3,12 +3,9 @@
     ViewData["Title"] = "Ana Sayfa Giriş";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="content">
     <div class="container-fluid">
         <h4 class="page-title">Ana Sayfa Giriş (Hero)</h4>
-
-
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
@@ -19,11 +16,9 @@
                         <div class="card-sub">
                             Site açıldığında ilk görünen isim, unvan, açıklama, fotoğraf ve kartları buradan güncelleyebilirsiniz.
                         </div>
-
                         <form method="post" asp-area="Admin" asp-controller="HeroSection" asp-action="UpdateHeroSection">
                             <input type="hidden" asp-for="HeroSectionId" />
                             <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
-
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label asp-for="Title">Ad Soyad (Merhaba, Ben ...)</label>
@@ -35,13 +30,11 @@
                                     <input type="text" asp-for="SubTitle" class="form-control" />
                                     <span asp-validation-for="SubTitle" class="text-danger"></span>
                                 </div>
-
                                 <div class="col-12 mb-3">
                                     <label asp-for="Description">Açıklama</label>
                                     <textarea asp-for="Description" class="form-control" rows="5"></textarea>
                                     <span asp-validation-for="Description" class="text-danger"></span>
                                 </div>
-
                                 <div class="col-md-9 mb-3">
                                     <label asp-for="ImageUrl">Fotoğraf URL</label>
                                     <input type="text" asp-for="ImageUrl" id="heroImageUrl" class="form-control" placeholder="https://... veya /images/profil.jpg" />
@@ -51,12 +44,10 @@
                                     <img id="heroImagePreview" src="@Model.ImageUrl" alt="Önizleme"
                                          style="max-height: 110px; max-width: 100%; border-radius: 12px; object-fit: cover; @(string.IsNullOrEmpty(Model.ImageUrl) ? "display:none;" : "")" />
                                 </div>
-
                                 <div class="col-12 mb-3">
                                     <label asp-for="TypingTexts">Yazı Animasyonu Cümleleri (her satıra bir cümle)</label>
                                     <textarea asp-for="TypingTexts" class="form-control" rows="4"></textarea>
                                 </div>
-
                                 <div class="col-md-6 mb-3">
                                     <label asp-for="Card1Title">Sol Üst Kart Başlık</label>
                                     <input type="text" asp-for="Card1Title" class="form-control" placeholder="Clean Code" />
@@ -74,7 +65,6 @@
                                     <input type="text" asp-for="Card2SubTitle" class="form-control" placeholder="Full Stack Developer" />
                                 </div>
                             </div>
-
                             <button type="submit" class="btn btn-success">Kaydet</button>
                             <a href="/Admin/Dashboard/Index" class="btn btn-secondary">Vazgeç</a>
                         </form>
@@ -84,9 +74,7 @@
         </div>
     </div>
 </div>
-
 <script>
-    // Fotoğraf URL'si değişince önizlemeyi güncelle
     document.getElementById('heroImageUrl').addEventListener('input', function () {
         const img = document.getElementById('heroImagePreview');
         img.src = this.value;

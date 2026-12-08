@@ -3,7 +3,6 @@
     ViewData["Title"] = "Yetenekler";
     Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
 }
-
 <div class="list-card">
     <div class="list-card-header">
         <div class="form-card-icon"><i class="bi bi-code-slash"></i></div>
@@ -16,7 +15,6 @@
             <a href="/Admin/Skill/CreateSkill" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i> Yeni Yetenek</a>
         </div>
     </div>
-
     @if (!Model.Any())
     {
         <div class="empty-state"><i class="bi bi-code-square"></i>Henüz yetenek eklenmedi.</div>
@@ -29,7 +27,6 @@
                     <tr>
                         <th>Yetenek</th>
                         <th class="hide-sm">Grup</th>
-                        <th>Seviye</th>
                         <th>Durum</th>
                         <th style="text-align:right;">İşlemler</th>
                     </tr>
@@ -40,12 +37,6 @@
                         <tr>
                             <td class="fw-semibold">@item.SkillName</td>
                             <td class="hide-sm"><span class="badge-soft">@item.SkillCategory</span></td>
-                            <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    <div class="skill-bar flex-grow-1"><span style="width:@(item.Percentage)%"></span></div>
-                                    <b style="font-size:.8rem;">%@item.Percentage</b>
-                                </div>
-                            </td>
                             <td>
                                 @if (item.IsActive)
                                 {
@@ -69,5 +60,4 @@
         </div>
     }
 </div>
-
 <partial name="_TableSearchScript" />
